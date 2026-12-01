@@ -1,0 +1,10 @@
+// SPDX-License-Identifier: Apache-2.0
+module fray
+
+record FuzzPlan { seed: u64 inputLimit: usize iterations: usize }
+
+export function seedValid(seed: u64): bool { return seed != 0 as u64 }
+export function inputLimitValid(limit: usize): bool { return limit > 0 as usize && limit <= 67108864 as usize }
+export function iterationCountValid(iterations: usize): bool { return iterations > 0 as usize && iterations <= 100000000 as usize }
+export function corpusNameValid(length: usize): bool { return length > 0 as usize && length <= 256 as usize }
+export function planValid(plan: FuzzPlan): bool { return seedValid(plan.seed) && inputLimitValid(plan.inputLimit) && iterationCountValid(plan.iterations) }
