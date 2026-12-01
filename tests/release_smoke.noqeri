@@ -1,0 +1,7 @@
+// SPDX-License-Identifier: Apache-2.0
+module fray_test
+
+export function fraySmoke(): bool {
+    let plan = FuzzPlan { seed: 42 as u64 inputLimit: 65536 as usize iterations: 1000 as usize }
+    return planValid(plan) && corpusNameValid(12 as usize)
+}
